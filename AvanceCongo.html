@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selva y Congo / Jungle & Congo</title>
+    <!-- Google Fonts para una tipografía más natural -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f5f0e6; /* color arena claro para contraste */
+            color: #2e3b2e;
+            line-height: 1.6;
+        }
+
+        /* Encabezado con estilo selva */
+        header {
+            background: linear-gradient(145deg, #2e5c2e, #7b5e3b);
+            color: #f9e4b7;
+            text-align: center;
+            padding: 2rem 1rem;
+            border-bottom: 8px solid #d9a74a;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            text-shadow: 3px 3px 0 #3b2e1e;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            background: rgba(0,0,0,0.2);
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border-radius: 40px;
+            margin-top: 0.5rem;
+        }
+
+        /* Secciones generales */
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 2rem;
+        }
+
+        section {
+            background: rgba(255,255,240,0.8);
+            border-radius: 30px 10px 30px 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 6px 12px rgba(0,30,0,0.2);
+            border-left: 10px solid #d9a74a;
+            border-right: 10px solid #7b5e3b;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* decoración de hojas (pseudoelementos) */
+        section::before {
+            content: "🌿";
+            font-size: 3rem;
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            opacity: 0.15;
+            transform: rotate(-15deg);
+        }
+
+        section::after {
+            content: "🌴";
+            font-size: 4rem;
+            position: absolute;
+            bottom: -20px;
+            right: -10px;
+            opacity: 0.15;
+            transform: rotate(10deg);
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #2e5c2e;
+            border-bottom: 3px dashed #d9a74a;
+            padding-bottom: 0.3rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+        }
+
+        h2 i { /* para el icono de animal */
+            font-style: normal;
+            margin-right: 10px;
+        }
+
+        .bilingual {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .bilingual > div {
+            flex: 1 1 250px;
+            background: #fefae0;
+            padding: 1.5rem;
+            border-radius: 20px;
+            box-shadow: inset 0 0 0 2px #b9945c, 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .bilingual h3 {
+            color: #7b5e3b;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            border-left: 8px solid #2e5c2e;
+            padding-left: 0.8rem;
+        }
+
+        .words {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .word-card {
+            background: #e6d5b8;
+            border-radius: 20px;
+            padding: 1rem;
+            text-align: center;
+            font-weight: bold;
+            border: 3px solid #7b5e3b;
+            transition: transform 0.2s;
+        }
+
+        .word-card:hover {
+            transform: scale(1.05);
+            background: #d9b382;
+        }
+
+        .word-card span {
+            display: block;
+            font-size: 1.2rem;
+            color: #2e5c2e;
+        }
+
+        .word-card small {
+            font-size: 0.9rem;
+            font-weight: normal;
+            color: #3b2e1e;
+        }
+
+        /* Formulario (enlace destacado) */
+        .form-box {
+            background: #2e5c2e;
+            color: #f9e4b7;
+            text-align: center;
+            padding: 2rem;
+            border-radius: 50px 10px 50px 10px;
+            border: 6px solid #d9a74a;
+            margin-top: 2rem;
+        }
+
+        .form-box a {
+            display: inline-block;
+            background: #d9a74a;
+            color: #2e3b2e;
+            text-decoration: none;
+            font-size: 1.8rem;
+            font-weight: bold;
+            padding: 1rem 2.5rem;
+            border-radius: 60px;
+            margin: 1.5rem 0 1rem;
+            box-shadow: 0 8px 0 #7b5e3b;
+            transition: 0.1s ease;
+        }
+
+        .form-box a:hover {
+            transform: translateY(4px);
+            box-shadow: 0 4px 0 #7b5e3b;
+        }
+
+        footer {
+            background: #3b2e1e;
+            color: #e6d5b8;
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 1rem;
+            margin-top: 3rem;
+            border-top: 8px solid #d9a74a;
+        }
+
+        /* Animales decorativos flotantes (solo texto) */
+        .animal-icon {
+            font-size: 2rem;
+            display: inline-block;
+            margin: 0 10px;
+            opacity: 0.6;
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🌳 Selva Amazónica / Amazon Jungle 🌳</h1>
+        <p>Vestuarios Congo · Congo Costumes</p>
+        <div>
+            <span class="animal-icon">🐆</span>
+            <span class="animal-icon">🦜</span>
+            <span class="animal-icon">🐍</span>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Sección: Región Selva / Jungle Region -->
+        <section>
+            <h2><i>🌿</i> Región Selva · Jungle Region</h2>
+            <div class="bilingual">
+                <div>
+                    <h3>🇪🇸 Español</h3>
+                    <p>La región Selva del Perú es una de las más biodiversas del planeta. Cubre más del 60% del territorio peruano y está llena de ríos, flora exótica y animales como el jaguar, el tucán y la anaconda. Las comunidades nativas mantienen vivas sus tradiciones.</p>
+                </div>
+                <div>
+                    <h3>🇬🇧 English</h3>
+                    <p>The Peruvian Jungle is one of the most biodiverse regions on the planet. It covers over 60% of Peru and is full of rivers, exotic plants, and animals such as the jaguar, toucan, and anaconda. Native communities keep their traditions alive.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seccion: Vestuario Congo / Congo Costume -->
+        <section>
+            <h2><i>👘</i> Vestuario Congo · Congo Costume</h2>
+            <div class="bilingual">
+                <div>
+                    <h3>🇪🇸 Masculino</h3>
+                    <p>El traje Congo masculino incluye una túnica colorida bordada con símbolos de la selva, un sombrero adornado con plumas de tucán y una lanza de madera decorativa. Representa la fuerza y la conexión con la naturaleza.</p>
+                    <h3 style="margin-top:1rem;">🇪🇸 Femenino</h3>
+                    <p>El vestido femenino es una falda larga de fibras naturales y una blusa con estampados de animales. Llevan collares de semillas y una corona de flores silvestres. Simboliza la fertilidad y la belleza de la selva.</p>
+                </div>
+                <div>
+                    <h3>🇬🇧 Men</h3>
+                    <p>The men's Congo costume includes a colorful tunic embroidered with jungle symbols, a hat adorned with toucan feathers, and a decorative wooden spear. It represents strength and connection to nature.</p>
+                    <h3 style="margin-top:1rem;">🇬🇧 Women</h3>
+                    <p>The women's dress is a long skirt made of natural fibers and a blouse with animal prints. They wear seed necklaces and a wildflower crown. It symbolizes fertility and the beauty of the jungle.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección: Palabras culturales / Cultural words -->
+        <section>
+            <h2><i>📖</i> Palabras Culturales · Cultural Words</h2>
+            <div class="words">
+                <div class="word-card"><span>Chullachaqui</span><small>Duende protector del bosque / Forest spirit</small></div>
+                <div class="word-card"><span>Ayahuasca</span><small>Planta sagrada / Sacred plant</small></div>
+                <div class="word-card"><span>Shipibo</span><small>Etnia amazónica / Amazon ethnic group</small></div>
+                <div class="word-card"><span>Yacumama</span><small>Serpiente gigante / Giant snake</small></div>
+                <div class="word-card"><span>Pandisho</span><small>Árbol de la vida / Tree of life</small></div>
+                <div class="word-card"><span>Matico</span><small>Planta medicinal / Medicinal plant</small></div>
+            </div>
+        </section>
+
+        <!-- Formulario interactivo (Google Forms) -->
+        <section style="background: #b9945c;">
+            <h2 style="color:#fefae0;">📝 Participa / Participate</h2>
+            <div class="form-box">
+                <p style="font-size:1.5rem;">✨ ¡Danos tu opinión! / Give us your feedback! ✨</p>
+                <!-- Reemplaza el enlace con tu formulario de Google -->
+                <a href="https://forms.gle/TU_ENLACE_AQUI" target="_blank">💬 FORMULARIO / FORM 💬</a>
+                <p style="font-size:1.1rem;">Nombre · Ciudad · ¿Te gustó? · ¿Qué aprendiste?</p>
+                <p><small>Name · City · Did you like it? · What did you learn?</small></p>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>🌍 Proyecto Stand - Región Selva y Congo 🌍</p>
+        <p>Escanea el código QR para volver a esta página · Scan the QR code to return to this page</p>
+        <p>🌱🍃🌺</p>
+    </footer>
+</body>
+</html>
